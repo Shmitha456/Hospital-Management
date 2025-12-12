@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediBee Hospital Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">MediBee Hospital</div>
+        <ul class="nav-links">
+            <li><a href="/patient/login">Patient Login</a></li>
+            <li><a href="/doctor/login">Doctor Login</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>Smart Healthcare Starts Here</h1>
+        <p>Manage consultations, schedules & patient care efficiently</p>
+        <div class="btn-group">
+            <a href="/patient/register" class="btn primary">Register as Patient</a>
+            <a href="/doctor/register" class="btn border">Register as Doctor</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2025 MediBee Hospital — All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

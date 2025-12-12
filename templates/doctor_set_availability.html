@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Availability</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/doctor_set_availability.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+      <div class="logo">MediBee Hospital</div>
+      <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<!-- Main Form -->
+<div class="form-container">
+    <h2>Set Availability Slot</h2>
+
+    <form method="post">
+        <label for="date">Choose Date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="slot">Select Time Slot</label>
+        <select id="slot" name="slot" required>
+            <option value="9:00 AM - 10:00 AM">9:00 AM - 10:00 AM</option>
+            <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+            <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+            <option value="2:00 PM - 3:00 PM">2:00 PM - 3:00 PM</option>
+            <option value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</option>
+        </select>
+
+        <button type="submit">Save Slot</button>
+    </form>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    © 2025 MediBee Hospital • All Rights Reserved
+</footer>
+
+</body>
+</html>

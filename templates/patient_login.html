@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/patient_login.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">MediBee Hospital</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/doctor/login">Doctor Login</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Login Section -->
+<section class="login-section">
+    <div class="login-container">
+        <h2>Patient Login</h2>
+
+        <form action="/patient/login" method="POST">
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter your Email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your Password" required>
+
+            <button type="submit" class="btn primary">Login</button>
+        </form>
+
+        <p class="redirect-text">
+            New User? <a href="/patient/register">Register Here</a>
+        </p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    © 2025 MediBee Hospital | All Rights Reserved
+</footer>
+
+</body>
+</html>

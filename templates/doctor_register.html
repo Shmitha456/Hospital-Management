@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/doctor_register.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">MediBee Hospital</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/doctor/login">Login</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- FORM SECTION -->
+<div class="form-wrapper">
+    <form class="form-box" action="/doctor/register" method="POST" enctype="multipart/form-data">
+        <h2>Doctor Registration</h2>
+
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter Full Name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter Email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create Password" required>
+
+        <label>Specialization</label>
+        <input type="text" name="specialization" placeholder="Eg: Cardiologist" required>
+
+        <label>Experience (Years)</label>
+        <input type="number" name="experience" min="0">
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" placeholder="Enter Mobile Number">
+
+        <label>Upload Photo</label>
+        <input type="file" id="photoInput" name="photo" accept="image/*">
+
+        <button type="submit" class="btn primary">Register</button>
+
+        <p class="redirect-text">
+            Already have an account? <a href="/doctor/login">Login</a>
+        </p>
+    </form>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    © 2025 MediBee Hospital — All Rights Reserved
+</footer>
+
+<script>
+    const photoInput = document.getElementById("photoInput");
+    const preview = document.getElementById("preview");
+
+    photoInput.addEventListener("change", function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        }
+    });
+</script>
+
+</body>
+</html>

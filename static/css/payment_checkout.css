@@ -1,0 +1,104 @@
+/* GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    background: #e5f1ff;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden; /* 💥 Removes scrollbar completely */
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    background-color: #0077cc;
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.navbar .logo {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.logout-btn {
+    background: #0077cc;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #004f8a;
+}
+
+/* MAIN CONTAINER - fixed height leftover after navbar+footer */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 💥 ensures no overflow even if content grows slightly */
+    overflow: hidden;
+}
+
+/* PAYMENT BOX */
+.box {
+    background: #fff;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #003c8f;
+}
+
+.amount,
+.doctor-name {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 20px;
+    display: inline-block;
+    background-color: #0077ff;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-size: 17px;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #005fcc;
+}
+
+/* FOOTER */
+footer {
+    background: #003b63;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    box-sizing: border-box;
+}

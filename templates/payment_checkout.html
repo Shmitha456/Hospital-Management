@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/payment_checkout.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">MediCare Hospital</div>
+    <a href="/logout" class="logout-btn">Logout</a>
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+    <div class="box">
+        <h2>Pay for Appointment</h2>
+
+        <p class="amount">Amount: <strong>₹{{ amount }}</strong></p>
+        <p class="doctor-name">Doctor: Dr. {{ doctor.name }}</p>
+
+        <button id="payBtn" class="btn">Proceed to Pay</button>
+    </div>
+</div>
+
+<!-- RAZORPAY SCRIPT -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById('payBtn').onclick = function(e) {
+    var options = {
+        "key": "{{ RAZORPAY_KEY_ID }}",
+        "amount": "{{ amount * 100 }}",
+        "currency": "INR",
+        "name": "Hospital Appointment",
+        "description": "Booking for Dr. {{ doctor.name }}",
+        "order_id": "{{ razorpay_order_id }}",
+        "handler": function(response) {
+            document.getElementById("payment_id").value = response.razorpay_payment_id;
+            document.getElementById("order_id").value = response.razorpay_order_id;
+            document.getElementById("signature").value = response.razorpay_signature;
+            document.getElementById("verifyForm").submit();
+        }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+    e.preventDefault();
+};
+</script>
+
+<!-- HIDDEN VERIFY FORM -->
+<form id="verifyForm" action="/payment/verify" method="POST">
+    <input type="hidden" name="razorpay_payment_id" id="payment_id">
+    <input type="hidden" name="razorpay_order_id" id="order_id">
+    <input type="hidden" name="razorpay_signature" id="signature">
+
+    <input type="hidden" name="patient_id" value="{{ patient_id }}">
+    <input type="hidden" name="doctor_id" value="{{ doctor.id }}">
+    <input type="hidden" name="slot_id" value="{{ slot_id }}">
+</form>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 MediCare Hospital | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

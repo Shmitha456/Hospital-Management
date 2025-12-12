@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/patient_book_appointment.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">MediBee Hospital</div>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container">
+    <h2>Book Appointment with Dr. {{ doctor.name }}</h2>
+
+    <form method="post" class="appointment-form">
+        <label for="slot">Select Available Slot</label>
+        <select name="slot" id="slot" required>
+            <option disabled selected>-- Select Slot --</option>
+            {% for s in slots %}
+            <option value="{{ s.id }}">
+                {{ s.date }} - {{ s.slot }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn">Proceed to Payment</button>
+    </form>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    © 2025 MediBee Hospital • All Rights Reserved
+</footer>
+
+</body>
+</html>
